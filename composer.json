@@ -1,0 +1,38 @@
+{
+    "name": "urlcv/startup-pitch-roulette",
+    "description": "Spin up an absurd workplace startup pitch with fake valuations, investor quotes, and LinkedIn launch copy. Frontend-only tool at urlcv.com.",
+    "version": "dev-main",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["startup", "pitch", "generator", "humour", "linkedin", "recruiting"],
+    "homepage": "https://urlcv.com/tools/startup-pitch-roulette",
+    "authors": [
+        {
+            "name": "URLCV",
+            "homepage": "https://urlcv.com"
+        }
+    ],
+    "require": {
+        "php": "^8.2"
+    },
+    "suggest": {
+        "illuminate/support": "Required for Laravel integration (Blade views)"
+    },
+    "autoload": {
+        "psr-4": {
+            "URLCV\\StartupPitchRoulette\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "URLCV\\StartupPitchRoulette\\Laravel\\StartupPitchRouletteServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    },
+    "minimum-stability": "stable"
+}
