@@ -2,6 +2,10 @@
 <style>
 [x-cloak] { display: none !important; }
 
+.spr-component {
+    container-type: inline-size;
+}
+
 .spr-shell {
     --spr-ink: #0f172a;
     --spr-muted: #475569;
@@ -63,12 +67,60 @@
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(4px); }
 }
+
+.spr-mode-grid,
+.spr-label-grid,
+.spr-summary-grid {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+}
+
+.spr-hero,
+.spr-results-primary,
+.spr-results-secondary {
+    display: grid;
+    gap: 1rem;
+}
+
+@container (min-width: 68rem) {
+    .spr-hero {
+        grid-template-columns: minmax(0, 1.05fr) minmax(20rem, 1fr);
+        align-items: start;
+    }
+
+    .spr-results-primary {
+        grid-template-columns: minmax(0, 1.3fr) minmax(18rem, 0.7fr);
+    }
+
+    .spr-results-secondary {
+        grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 0.8fr);
+    }
+}
+
+@container (max-width: 52rem) {
+    .spr-mode-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .spr-label-grid,
+    .spr-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@container (max-width: 36rem) {
+    .spr-label-grid,
+    .spr-summary-grid {
+        grid-template-columns: 1fr;
+    }
+}
 </style>
 @endpush
 
-<div x-data="startupPitchRoulette()" x-init="init()" x-cloak class="space-y-6">
+<div x-data="startupPitchRoulette()" x-init="init()" x-cloak class="spr-component space-y-6">
     <div class="spr-shell rounded-3xl border p-6 sm:p-8" style="border-color: var(--spr-border);">
-        <div class="grid gap-8 xl:grid-cols-[1.05fr_1fr] xl:items-start">
+        <div class="spr-hero">
             <div class="space-y-5">
                 <div class="space-y-3">
                     <div class="inline-flex items-center gap-2 rounded-full border border-rose-200 bg-white/90 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-rose-600">
@@ -82,7 +134,7 @@
                     </div>
                 </div>
 
-                <div class="grid gap-3 sm:grid-cols-3">
+                <div class="spr-mode-grid">
                     <template x-for="option in modeOptions" :key="option.id">
                         <button
                             type="button"
@@ -156,7 +208,7 @@
                     </div>
                 </div>
 
-                <div class="mt-4 grid grid-cols-3 gap-2 text-center">
+                <div class="spr-label-grid mt-4 text-center">
                     <div class="rounded-full bg-rose-50 px-2 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-rose-600">
                         Problem
                     </div>
@@ -168,7 +220,7 @@
                     </div>
                 </div>
 
-                <div class="mt-4 grid grid-cols-3 gap-3 text-center">
+                <div class="spr-summary-grid mt-4 text-center">
                     <div class="rounded-2xl border border-slate-200 bg-white/90 px-3 py-3">
                         <div class="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">Problem</div>
                         <div class="mt-2 text-sm font-semibold leading-5 text-slate-700" x-text="result ? result.problem.label : 'Waiting for a bad idea'"></div>
@@ -242,7 +294,7 @@
                 </div>
             </div>
 
-            <div class="grid gap-4 xl:grid-cols-[1.3fr_0.7fr]">
+            <div class="spr-results-primary">
                 <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
                     <div class="flex flex-wrap items-start justify-between gap-3">
                         <div>
@@ -283,7 +335,7 @@
                 </div>
             </div>
 
-            <div class="grid gap-4 xl:grid-cols-[1.2fr_0.8fr]">
+            <div class="spr-results-secondary">
                 <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
                     <div class="flex flex-wrap items-start justify-between gap-3">
                         <div>
